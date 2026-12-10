@@ -31,7 +31,7 @@ profileinstaller = "1.4.1"
 # kotlin-gradle-plugin at this version on the build classpath, which overrides
 # the one AGP's built-in Kotlin bundles (./gradlew buildEnvironment shows the
 # resolution).
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # Android SDK levels for every module. Plain integers, not dependencies, so
 # Dependabot leaves them alone. targetSdk follows Play's yearly deadline.
 # compileSdkMinor is the platform's minor API level (37.1 is compileSdk 37,
