@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# HeightMark Constitution
+
+HeightMark shows the user's elevation at a glance. These principles decide what a feature may do.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Private by Design
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Location never leaves the device. The app has no network access, collects nothing, and keeps no
+location history. `PRIVACY.md` MUST describe what the app does, and a change that alters what the
+app accesses or stores MUST update it.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: the privacy promise is checkable by anyone reading the source, so it holds only if the
+app cannot break it.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. No Dependence on Google
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+The app MUST work the same on de-googled Android as on a certified device. It MUST NOT depend on
+Google services or other proprietary libraries, and anyone MUST be able to build it from source.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: elevation needs nothing Google provides, and one app serves every Android user.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Honest Readings
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The app shows only what it knows. A steady number is earned, not assumed. When the reading is
+settling, stale, or less certain than usual, the screen says so instead of showing a confident
+number.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: an elevation app is useful only if its number can be trusted at a glance. A confident
+wrong number is worse than an honest "not yet".
+
+### IV. Easy on the Battery
+
+The app uses the least power that keeps the reading honest. Sensors that cost power run only while
+the reading needs them. A feature that costs more power MUST say what it costs and why.
+
+Rationale: people leave the app open for a whole trip.
+
+### V. Wherever People Go
+
+The app serves people on foot, in vehicles and in aircraft, without favoring one. A change MUST
+NOT improve one way of travel at another's expense unless the trade-off is stated and accepted.
+
+Rationale: each way of travel moves through elevation and air pressure differently, and each one
+is a real use of the app.
+
+### VI. Accessible to Everyone
+
+Every user, including people who use assistive technology, MUST be able to read and operate the
+app in any setting. Accessibility failures fail the build.
+
+Rationale: accessibility found in review gets argued away. Accessibility enforced by the build
+does not.
+
+### VII. Every Merge Ships
+
+A merge to `main` is a release. Each change MUST be complete and releasable on its own. Anyone
+MUST be able to verify that a release was built from its published source. A bad release is
+rolled back with a revert, which ships a new release.
+
+Rationale: users install releases with no review step in between.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes other project practices. `CLAUDE.md` and other repository guidance
+  MUST NOT contradict it.
+- Every Spec Kit plan MUST pass the Constitution Check against these principles. A violation MUST
+  be justified in the plan's Complexity Tracking table, or the design changes.
+- Amendments go through a PR that edits this file and states the reason. The maintainer approves.
+- Versioning follows semantic versioning. MAJOR: a principle is removed or redefined. MINOR: a
+  principle or section is added or materially expanded. PATCH: wording and clarification.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
