@@ -31,7 +31,7 @@ profileinstaller = "1.4.1"
 # kotlin-gradle-plugin at this version on the build classpath, which overrides
 # the one AGP's built-in Kotlin bundles (./gradlew buildEnvironment shows the
 # resolution).
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # Android SDK levels for every module. Plain integers, not dependencies, so
 # Dependabot leaves them alone. targetSdk follows Play's yearly deadline.
 # compileSdkMinor is the platform's minor API level (37.1 is compileSdk 37,
@@ -69,6 +69,7 @@ androidx-test-orchestrator = { group = "androidx.test", name = "orchestrator", v
 androidx-test-services = { group = "androidx.test.services", name = "test-services", version.ref = "androidxTestServices" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 hilt-android-testing = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "hilt" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }

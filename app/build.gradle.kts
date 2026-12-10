@@ -186,6 +186,10 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    // dagger-compiler pins kotlin-metadata-jvm, which reads metadata at most one
+    // Kotlin minor ahead of its own version. Tracking the project's Kotlin keeps
+    // Hilt able to read the classes this compiler writes.
+    ksp(libs.kotlin.metadata.jvm)
 
     testImplementation(libs.junit)
 
@@ -204,4 +208,5 @@ dependencies {
     // Hilt Testing
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.hilt.compiler)
+    kspAndroidTest(libs.kotlin.metadata.jvm)
 }
